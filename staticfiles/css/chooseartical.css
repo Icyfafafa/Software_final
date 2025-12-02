@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@font-face{
+    font-family: 'ma_Shan_zheng';
+    src: url('../fonts/MaShanZheng-Regular.ttf') format(truetype);
+}
+
+@font-face {
+    font-family: 'xingkai';
+    src: url('../fonts/xingkai.ttf') format(truetype);
+}
+
+
+.selecttxt{
+    font-size: 55px;
+    font-family: 'xingkai', sans-serif;
+    position: absolute;
+    top: -10px;
+    left: 90px;
+}
+
+.sidebar{
+    display: block;
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 150px;
+    left: 135px;
+    height: 450px;
+    width: 350px;
+    overflow-y: auto;
+    z-index: 2;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 5px; 
+    background-color: transparent;
+    border-radius: 5px;
+    position: absolute;
+    left: 0;
+    z-index: 2;
+}
+.sidebar::-webkit-scrollbar-thumb {
+    background-color: rgb(221, 224, 227);
+    border-radius: 90px;
+    position: absolute;
+    z-index: 2;
+}
+
+.sidebar-button{
+    border: none;
+    border-radius: 10px;
+    height: 90px;
+    width: 85%;
+    background-color: #64A138 ;
+    font-size: 60px;
+    font-family: 'ma_Shan_zheng', sans-serif;
+    margin-bottom: 30px;
+    z-index: 2;
+}
+
+.reading{
+    position: absolute;
+    top: -70px;
+    left: -50px;
+    z-index: 1;
+}
+.encourage{
+    position: absolute;
+    top: -23px;
+    right: -200px;
+    z-index: 1;
+}

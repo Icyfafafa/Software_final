@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@font-face{
+    font-family: 'ma_Shan_zheng';
+    src: url('../fonts/MaShanZheng-Regular.ttf') format(truetype);
+}
+
+@font-face {
+    font-family: 'xingkai';
+    src: url('../fonts/xingkai.ttf') format(truetype);
+}
+
+html {
+    font-size: 16px;
+}
+
+.article {
+    width: 60.75rem;
+    height: 31.25rem;
+    border-radius: 2.5rem;
+    background-color: white;
+    box-sizing: border-box;
+    position: absolute;
+    top: 3.125rem;
+    left: 23.75%;
+    font-family: '楷体', serif;
+    font-size: 1.9rem;
+    overflow: hidden;
+    max-height: 31.25rem;
+}
+
+.title{
+    text-align: center;
+    width: 100%;
+    margin: 0.725rem 0; 
+}
+
+.line-container {
+    position: relative;
+    display: block;
+    align-items: center;
+    width: 100%;
+    left: 8%;
+    margin: 0.5rem  1.25rem ;
+    line-height: normal; 
+    transition: line-height 0.3s ease; 
+}
+
+.line-text {
+    flex: 2;
+}
+
+#result,
+#question-container {
+    text-indent: 2em; 
+    position: relative;
+    top: 45%;
+    left: 45%;
+    transform: translate(-50%, -50%); 
+    width: 90%; 
+    margin: 0 auto; 
+}
+
+.line-adjust-btn {
+    padding: 0.125rem  0.5rem ;
+    font-size: 0.75rem;
+    background: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 0.1875rem;
+    cursor: pointer;
+    vertical-align: middle; 
+    transition: line-height 0.3s ease; 
+}
+
+#tiaohang.active ~ div .line-adjust-btn {
+    display: inline-block;
+}
+
+.first-line-of-para {
+    text-indent: 2em;
+}
+
+.pagination-btns {
+    display: none;
+    position: absolute;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    top: 31.875rem;
+    left: 81.125%;
+}
+
+.first_reading {
+    color: brown;
+    font-size: 2.5rem;
+    font-family: '宋体', serif;
+    position: relative;
+    margin-left: 3.125rem;
+    margin-top: 0.1875rem;
+}
+
+.reading-function-button,
+.reading-function-button3 {
+    border: none;
+    border-radius: 1.875rem;
+    cursor: pointer;
+    height: 3.125rem;
+    width: 11.25rem;
+    background-color: #dae6c7;
+    display: block;
+    margin-bottom: 1.25rem;
+    font-size: 2.0625rem;
+    font-family: '楷体', serif;
+    font-weight: 600;
+    margin-right: 1.25rem;
+    position: relative;
+    left: 2.5rem; 
+}
+.reading-function-button2 {
+    border: none;
+    border-radius: 1.875rem;
+    cursor: pointer;
+    height: 3.125rem;
+    width: 12.5rem;
+    background-color: #dae6c7;
+    display: block;
+    margin-bottom: 1.25rem;
+    font-size: 1.875rem;
+    font-family: '楷体', serif;
+    font-weight: 600;
+    margin-right: 1.25rem;
+    position: relative;
+    left: 2.5rem; 
+}
+
+.function-button {
+    border: none;
+    border-radius: 1.875rem;
+    cursor: pointer;
+    height: 2.5rem;
+    width: 10rem;
+    background-color: #dae6c7;
+    position: relative;
+    top: 3.3125rem;
+    left: 28.75%; 
+    font-size: 1.75rem;
+    font-family: '楷体', serif;
+    font-weight: 600;
+    margin-right: 1.25rem;
+}
+
+.exercise_buttons_container {
+    display: flex;
+    flex-direction: row; 
+    justify-content: center; 
+    align-items: center; 
+    width: 100%;
+}
+
+.exercise_button {
+    border: none;
+    border-radius: 1.875rem;
+    cursor: pointer;
+    height: 2.5rem;
+    width: 8.75rem;
+    background-color: #dae6c7;
+    font-size: 1.75rem;
+    font-family: '楷体', serif;
+    font-weight: 600;
+    margin-right: 1.25rem;
+    display: inline-block; 
+    justify-content: center; 
+    align-items: center; 
+    position: relative;
+    top: 3.3125rem;
+    left: 50.75%;
+}
+
+.pagination-btns button {
+    width: 1.875rem;
+    height: 1.875rem;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: black;
+    margin: 0;
+}
+
+#accurcy {
+    position: absolute;
+    left: 87.875%;
+    color: black;
+    font-family: '楷体', serif;
+    font-size: 18pt;
+}
+
+#audioPlayer{
+    position: relative;
+    left: 0.625rem;
+}
+
+#text-form{
+    position: absolute;
+    top: 6.25rem;
+    left: 88.875%;
+    font-family: '楷体', serif;
+    font-size: 18pt;
+}
+
+#line1,
+#line2 {
+    font-family: '楷体', serif;
+    font-size: 16pt;
+    background-color: transparent;
+    width: 2.5rem;
+}
+
+#generate_text {
+    border: none;
+    border-radius: 1.25rem;
+    background-color: #dae6c7;
+    height: 2.5rem;
+    width: 8.75rem;
+    color: black;
+    font-weight: 600;
+    font-family: '楷体', serif;
+    font-size: 20pt;
+    position: relative;
+    margin-left: 0em;
+}
+
+@keyframes fadeInAndScale {
+    from {
+        opacity: 0;
+        transform: scale(0.1) translate(-50%, -50%);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translate(-50%, -50%);
+    }
+}
+
+/* 隐藏图片 */
+#done-image {
+    display: none;
+    position: absolute;
+    top: 43%;
+    left: 46%;
+    transform: translate(-50%, -50%);
+    transform-origin: center center; /* 明确指定变形原点为中心 */
+    animation: fadeInAndScale 0.5s ease-out; /* 应用动画 */
+    max-height: 70%; 
+    z-index: 1000; /* 确保图片在其他元素之上 */
+}

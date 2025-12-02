@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>流畅悦读</title>
+    <link rel="stylesheet" href="{% static 'css/userpage.css'%}">
+    <link rel="stylesheet" href="{% static 'css/background.css'%}">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <button class="userhead">用户</button>
+    <div class="allinfo">
+        <button class="username">用户名：{{ username }}</button>
+        <div class="password-item">
+            <button class="child">
+                <span>密码：</span>
+                <span id="password-visible" style="display: none;">{{ password_plain }}</span>
+                <span id="togglePassword" class="toggle-password">&#9632;</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="table-of-contents">
+        <ul id="toc-list">
+            {% for article_title in article_titles %}
+            <li data-article-id="{{ article_title.id }}">{{ article_title.title }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div>
+        <div>
+            <div>
+                <article class="article" id="article-box">
+                    <h3 class="title" id="titleh3">{{ article.title }}</h3>
+                    <div id="article-content">
+                        {% load custom_filters %}
+                        {% for content in content %}
+                            <div class="paragraph-container">
+                                <div class="line-container {% if content.is_first_line %}first-line-of-para{% endif %}">
+                                    <span class="line-text">{{ content.content }}</span>
+                                    <button class="line-adjust-btn" style="display: none;">↴</button>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </article>
+
+                <div class="pagination-btns">
+                    <button onclick="prevPage()">&lt;</button>
+                    <button onclick="nextPage()">&gt;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <script src="{% static 'js/userpage.js'%}"></script>
+</body>
+</html>

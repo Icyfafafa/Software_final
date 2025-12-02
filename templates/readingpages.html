@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <title>流畅悦读</title>
+    <link rel="shortcut icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+    <link rel="stylesheet" href="{% static 'css/readingpages.css'%}">
+    <link rel="stylesheet" href="{% static 'css/background.css'%}">
+</head>
+<body>
+    <button class="user" id="touser">用户</button>
+    <script>var  user_html = "{% url 'user_page' %}"</script>
+    <div>
+        <div>
+            <div>
+                <p id="accurcy">正确率:</p>
+            </div>
+
+            <div>
+                <article class="article" id="article-box">
+                    <h3 class="title" id="titleh3">{{ article.title }}</h3>
+                    <div id="article-content">
+                        {% load custom_filters %}
+                        {% for content in content %}
+                            <div class="paragraph-container">
+                                <div class="line-container {% if content.is_first_line %}first-line-of-para{% endif %}">
+                                    <span class="line-text">{{ content.content }}</span>
+                                    <button class="line-adjust-btn" style="display: none;">↴</button>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <!-- 练习题 -->
+                    <div id="question-container"></div>
+                    <!-- 同义词替换 -->
+                    <div id="result"></div>
+                </article>
+
+                <div class="pagination-btns">
+                    <button onclick="prevPage()">&lt;</button>
+                    <button onclick="nextPage()">&gt;</button>
+                </div>
+
+                <form id="text-form" style="display: none;">
+                    <label for="line1">句子:</label>
+                    <input type="text" id="line1" name="line1" required><br><br>
+                    <label for="line2">词语:</label>
+                    <input type="text" id="line2" name="line2" required><br><br>
+                    <button id="generate_text">生成文本</button>
+                </form>
+                
+            </div>
+
+            <div>
+                <p class="first_reading" id="first">第一次朗读</p>
+
+                <button class="reading-function-button" id="beginread">开始朗读</button>
+                <button class="reading-function-button" id="endread">结束朗读</button>
+                <button class="reading-function-button" id="reread">重新朗读</button>
+                <button class="reading-function-button" id="stopread">暂停朗读</button>
+                <button class="reading-function-button" id="continueread">继续朗读</button>
+                <button class="reading-function-button" id="nxt1">下一次朗读</button>
+
+                <button class="function-button" id="tiaohang">朗读跳行</button>
+                <button class="function-button" id="huanhang">换行停顿</button>
+                <button class="function-button" id="daunci">断词错误</button>
+                <button class="function-button" id="tianzi">添字漏字</button>
+                <button class="function-button" id="tongyici">同义词替换</button>
+
+                <button class="function-button2" id="lianci" style="display: none;">连词</button>
+                <button class="function-button2" id="fuci" style="display: none;">副词</button>
+                <button class="function-button2" id="daici" style="display: none;">代词</button>
+                <button class="function-button2" id="liangci" style="display: none;">量词</button>
+                
+                <div class=".exercise_buttons_container">
+                    <button class="exercise_button" id="lastone1" style="display: none;">上一题</button>
+                    <button class="exercise_button" id="nextone1" style="display: none;">下一题</button>
+                    <button class="exercise_button" id="nextone6" style="display: none;">下一题</button>
+                    <button class="exercise_button" id="nextone7" style="display: none;">下一题</button>
+                    <button class="exercise_button" id="nextone8" style="display: none;">下一题</button>
+                    <button class="exercise_button" id="onemore1" style="display: none;">再来一组</button>
+                    <button class="exercise_button" id="back1" style="display: none;">返回</button>
+
+                    <button class="exercise_button" id="lastone2" style="display: none;">上一题</button>
+                    <button class="exercise_button" id="nextone2" style="display: none;">下一题</button>
+                    <button class="exercise_button" id="onemore2" style="display: none;">再来一组</button>
+                    <button class="exercise_button" id="back2" style="display: none;">返回</button>
+
+                    <button class="exercise_button" id="lastone3" style="display: none;">上一题</button>
+                    <button class="exercise_button" id="nextone3" style="display: none;">下一题</button>
+                    <button class="exercise_button" id="onemore3" style="display: none;">再来一组</button>
+                    <button class="exercise_button" id="back3" style="display: none;">返回</button>
+
+                    <button class="exercise_button" id="huanyuan" style="display: none;">还原间距</button>
+                    <button class="exercise_button" id="back4" style="display: none;">返回</button>
+                    <button class="exercise_button" id="lastone5" style="display: none;">上一题</button>
+                    <button class="exercise_button" id="nextone5" style="display: none;">下一题</button>
+                    <button class="exercise_button" id="back5" style="display: none;">返回</button>
+                </div>
+                
+            </div>
+
+            <div>
+                <p class="first_reading" id="second" style="display: none;">第二次朗读</p>
+                <button class="reading-function-button2" id="beginplay" style="display: none;">播放范读录音</button>
+                <button class="reading-function-button2" id="stopplay" style="display: none;">暂停播放录音</button>
+                <button class="reading-function-button2" id="continueplay" style="display: none;">继续播放录音</button>
+                <button class="reading-function-button2" id="nxt2" style="display: none;">下一次朗读</button>
+                <audio id="audioPlayer" style="display: none;" controls></audio>
+            </div>
+
+            <div>
+                <p class="first_reading" id="third" style="display: none;">第三次朗读</p>
+                <button class="reading-function-button3" id="begin" style="display: none;">开始朗读</button>
+                <button class="reading-function-button3" id="end" style="display: none;">结束朗读</button>
+                <button class="reading-function-button3" id="again" style="display: none;">重新朗读</button>
+                <button class="reading-function-button3" id="nxt3" style="display: none;">完成学习</button>
+                <button class="reading-function-button3" id="final" style="display: none;">终极测试</button>
+            </div>
+            
+        </div>
+        
+
+        
+    </div>
+    <img id="done-image" src="{% static 'img/done.png' %}" alt="Done">
+    <script src="{% static 'js/login.js'%}"></script>
+    <script src="{% static 'js/exercise.js'%}"></script>
+    <script src="{% static 'js/tongyici.js'%}"></script>
+    <script src="{% static 'js/playmedia.js'%}"></script>
+    <script src="{% static 'js/tonextpage.js'%}"></script>
+    <script src="{% static 'js/resdingpages.js'%}"></script>
+    <script src="{% static 'js/record_and_time.js'%}"></script>
+</body>
+</html>

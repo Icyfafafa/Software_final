@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>流畅悦读</title>
+    <link rel="stylesheet" href="{% static 'css/login.css'%}">
+    <link rel="stylesheet" href="{% static 'css/background.css'%}">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login">
+            <button class="userlogin">登录</button>
+            
+            <form id="register-form" method="POST" action="{% url 'loginact' %}">
+                {% csrf_token %}
+                <div class="form-item">
+                    <input id="username" name="username" type="text" autocomplete="off" placeholder="">
+                    <div class="placeholder">用户名</div>
+                    <p class="tip">请输入用户名</p>
+                </div>
+                
+                <div class="form-item">
+                    <input id="password" name="password" type="password" autocomplete="off" placeholder="">
+                    <div class="placeholder">密码</div>
+                    <p class="tip">请输入密码</p>
+                    <span id="togglePassword" class="toggle-password">&#9632;</span>
+                </div>
+                
+                <button id="submit" class="login-btn">登录</button>
+            </form>
+
+            {% if error %}
+            <div id="error-message" class="error-message">
+                <p>{{ error }}</p>
+            </div>
+            <script>
+                setTimeout(function() {
+                    document.getElementById('error-message').style.display = 'none';
+                }, 2000); // 3秒后隐藏错误信息
+            </script>
+            {% endif %}
+            
+            <div class="reg-bar">
+                <a class="reg" href="#" id="zhucebutton">立即注册</a>
+                <a class="forget" href="#">忘记密码</a>
+            </div> 
+
+            <script>var  zhuce_html = "{% url 'zhuce' %}"</script>
+            <script src="{% static 'js/tozhuce.js'%}"></script>
+            <script src="{% static 'js/denglu.js'%}"></script>
+        </div> 
+    </div>
+</body>
+</html>

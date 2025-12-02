@@ -1,0 +1,55 @@
+#user-list {
+    width: 20%;
+    border-right: 1px solid gray;
+    padding: 10px;
+}
+
+#learning-info-container {
+    width: 80%;
+    padding: 10px;
+}
+
+.user_info{
+    position: absolute;
+    top: 1%;
+    font-size: 3rem;
+    font-family: '楷体', serif;
+}
+
+audio {
+    margin-bottom: 10px;
+}
+
+#user-ul {
+    list-style-type: none; 
+    padding: 0; 
+    overflow-y: auto;
+}
+
+.user{
+    font-size: 2rem;
+    font-family: '楷体', serif;
+    position: relative;
+    left: 10%;
+    top: 40pt;
+    margin: 10px 0;
+    background-color: rgb(184, 199, 49);
+    border-radius: 5%;
+    height: 40px;
+    width: 150px;
+    padding-left: 10px;
+    line-height: 40px;
+}
+
+#learning-info {
+    margin-top: 55px; /* 可按需调整距离，这里设置为30px */
+    max-height: 90%;
+    overflow-y: auto;
+}
+
+#learning-info li {
+    font-size: 1.5rem;
+    font-family: '楷体', serif; /* 设置为楷体 */
+    margin-top: 15px; /* 整体向下移，可按需调整间距 */
+    background-color: rgb(184, 199, 49);
+}

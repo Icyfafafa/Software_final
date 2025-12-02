@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@font-face{
+    font-family: 'ma_Shan_zheng';
+    src: url('../fonts/MaShanZheng-Regular.ttf') format(truetype);
+}
+
+@font-face {
+    font-family: 'xingkai';
+    src: url('../fonts/xingkai.ttf') format(truetype);
+}
+
+.userhead{
+    border: none;
+    border-radius: 50%;
+    background-color: aliceblue;
+    font-family: '楷体', serif;
+    font-size: 30px;
+    width: 80px;
+    height: 80px;
+    position: absolute;
+    top: 53px;
+    left: 90px;
+}
+
+.username{
+    position: absolute;
+    top: 70px;
+    left: 200px;
+    border: 3px black dashed;
+    border-radius: 30px;
+    background-color: #dae6c7; 
+    width: 400px;
+    height: 50px;
+    font-size: 30px;
+    font-family: '楷体', serif;
+}
+.child{
+    border: 3px black dashed;
+    border-radius: 30px;
+    background-color: #dae6c7; 
+    width: 400px;
+    height: 50px;
+    font-size: 30px;
+    font-family: '楷体', serif;
+}
+
+.password-item {
+    position: absolute;
+    top: 150px;
+    left: 200px;
+}
+
+.toggle-password {
+    position: relative;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.article {
+    width: 700px;
+    height: 500px;
+    border-radius: 40px;
+    background-color: white;
+    box-sizing: border-box;
+    position: absolute;
+    top: 50px;
+    left: 680px;
+    font-family: '楷体', serif;
+    font-size: 21.28px;
+    overflow: hidden;
+    /* overflow: auto; 确保内容超出时出现滚动条 */
+    max-height: 500px;
+}
+
+.title{
+    text-align: center;
+    width: 100%; /* 确保在父容器中占满宽度 */
+    margin: 10px 0; /* 可根据需要调整上下边距 */
+}
+
+.line-container {
+    position: relative;
+    display: block;
+    align-items: center;
+    width: 100%;
+    left: 8%;
+    margin: 8px 20px;
+    line-height: normal; /* 设置默认行间距 */
+    transition: line-height 0.3s ease; /* 为行间距变化添加过渡动画 */
+}
+
+.line-text {
+    flex: 1;
+}
+
+.first-line-of-para {
+    text-indent: 2em;
+}
+
+.pagination-btns {
+    display: none;
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    top: 510px;
+    left: 1010px;
+}
+
+.pagination-btns button {
+    width: 30px;
+    height: 30px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    color: black;
+    margin: 0;
+}
+
+.table-of-contents {
+    position: absolute;
+    bottom: 50px;
+    left: 200px;
+    width: 400px;
+    height: 400px;
+    overflow-y: auto; /* 允许纵向滚动 */
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    font-size: 25px;
+    font-family: '楷体', serif;
+    border-radius: 20px;
+    background-color: #eaf1de ;
+}
+
+#toc-list {
+    list-style-type: none; /* 去除列表项标记 */
+    padding: 0;
+    margin: 0;
+}
+
+#toc-list li {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #ccc;
+}
+
+#toc-list li:last-child {
+    border-bottom: none;
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>流畅悦读</title>
+    <link rel="shortcut icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+    <link rel="stylesheet" href="{% static 'css/background.css'%}">
+    <link rel="stylesheet" href="{% static 'css/teacher.css'%}">
+</head>
+<body>
+    <div id="user-list">
+        <h1 class="user_info">用户列表</h1>
+        <ul id="user-ul">
+            {% for user in users %}
+            <li data-user-id="{{ user.id }}" class="user" onclick="changeBackgroundColor(this)">
+                {{ user.username }}
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div id="learning-info-container">
+        <h1 class="user_info">学习信息</h1>
+        <div id="learning-info" class="hidden">
+            <ul id="article-list">
+                {% for record in learning_records %}
+                <li>
+                    文章名：{{ record.article.title }}
+                    <br>
+                    学习前录音：<a href="{{ record.pre_study_audio.url }}" target="_blank">{{ record.pre_study_date }}</a>
+                    <br>
+                    学习后录音：<a href="{{ record.post_study_audio.url }}" target="_blank">{{ record.post_study_date }}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <script src="{% static 'js/teacher.js'%}"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@font-face{
+    font-family: 'ma_Shan_zheng';
+    src: url('../fonts/MaShanZheng-Regular.ttf') format(truetype);
+}
+
+@font-face {
+    font-family: 'xingkai';
+    src: url('../fonts/xingkai.ttf') format(truetype);
+}
+
+/* 根元素字体大小设置，方便使用rem单位 */
+html {
+    font-size: 16px;
+}
+
+.big{
+    font-size: 8.125rem; /* 130px / 16px = 8.125rem */
+    font-family: 'xingkai', sans-serif;
+    position: absolute;
+    top: 1.875rem; /* 30px / 16px = 1.875rem */
+    left: 33%; /* 假设 480px 相对于页面宽度的比例，这里只是示例，可根据实际调整 */
+    z-index: 2;
+}
+
+.bigback{
+    border: 1.875rem solid #64A138; /* 30px / 16px = 1.875rem */
+    border-radius: 1.25rem; /* 20px / 16px = 1.25rem */
+    background-color: #e8f5d2;
+    position: absolute;
+    top: 5.625rem; /* 90px / 16px = 5.625rem */
+    left: 31.125%; /* 假设 450px 相对于页面宽度的比例，可根据实际调整 */
+    height: 18.75rem; /* 300px / 16px = 18.75rem */
+    width: 37.5%; /* 假设 600px 相对于页面宽度的比例，可根据实际调整 */
+    padding: 0.3125rem; /* 5px / 16px = 0.3125rem */
+    z-index: 2;
+}
+.smallback{
+    background-color: #dae6c7;
+    position: absolute;
+    top: 6.875rem; /* 110px / 16px = 6.875rem */
+    left: 32.375%; /* 假设 470px 相对于页面宽度的比例，可根据实际调整 */
+    height: 16.25rem; /* 260px / 16px = 16.25rem */
+    width: 35%; /* 假设 560px 相对于页面宽度的比例，可根据实际调整 */
+    border: none;
+    border-radius: 1.875rem; /* 30px / 16px = 1.875rem */
+    z-index: 2;
+}
+
+.small{
+    font-size: 2.1875rem; /* 35px / 16px = 2.1875rem */
+    font-family: 'ma_Shan_zheng', sans-serif;
+    position: absolute;
+    top: 27.5rem; /* 440px / 16px = 27.5rem */
+    left: 43%; /* 假设 640px 相对于页面宽度的比例，可根据实际调整 */
+    border: none;
+    border-radius: 2.5rem; /* 40px / 16px = 2.5rem */
+    background-color: #dae6c7;
+    height: 5rem; /* 80px / 16px = 5rem */
+    width: 13.75%; /* 假设 220px 相对于页面宽度的比例，可根据实际调整 */
+    z-index: 3;
+}
+
+.balloon{
+    position: absolute;
+    top: -6.25rem; /* -100px / 16px = -6.25rem */
+    left: 17.375%; /* 假设 230px 相对于页面宽度的比例，可根据实际调整 */
+    transform: rotate(-35deg);
+    z-index: 1;
+}
+.nice{
+    position: absolute;
+    top: -3.75rem; /* -60px / 16px = -3.75rem */
+    right: 4.375%; /* 假设 70px 相对于页面宽度的比例，可根据实际调整 */
+    z-index: 2;
+}
+.girl{
+    position: absolute;
+    top: 3.125rem; /* 50px / 16px = 3.125rem */
+    right: -6.25%; /* 假设 -100px 相对于页面宽度的比例，可根据实际调整 */
+}
+.pointer{
+    position: absolute;
+    top: 9.6875rem; /* 155px / 16px = 9.6875rem */
+    right: 7.5%; /* 假设 120px 相对于页面宽度的比例，可根据实际调整 */
+    transform: scaleX(-1) rotate(10deg);
+    z-index: 4;
+    pointer-events: none;
+    animation-name: pointerac;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+}
+
+@keyframes pointerac {
+    0%{
+        transform: scaleX(-1) rotate(10deg) translateX(0) translateY(0);
+    }
+    50%{
+        transform: scaleX(-1) rotate(10deg) translateX(-0.625rem) translateY(-0.625rem); /* -10px / 16px = -0.625rem */
+    }
+    100%{
+        transform: scaleX(-1) rotate(10deg) translateX(0) translateY(0);
+    }
+}
+
+.teacher{
+    border: none;
+    border-radius: 50%;
+    background-color: #e8f5d2;
+    font-family: '楷体', serif;
+    font-size: 20px;
+    width: 60px;
+    height: 60px;
+    position: absolute;
+    top: 1.5%;
+    left: 95%;
+}

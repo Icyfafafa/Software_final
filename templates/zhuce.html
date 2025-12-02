@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>流畅悦读</title>
+    <link rel="stylesheet" href="{% static 'css/zhuce.css'%}">
+    <link rel="stylesheet" href="{% static 'css/login.css'%}">
+    <link rel="stylesheet" href="{% static 'css/background.css'%}">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login">
+            <button class="userlogin">注册</button>
+            
+            <form id="register-form" method="POST" action="{% url 'register' %}">
+                {% csrf_token %}          
+
+                <div class="form-item">
+                    <input id="username" name="username" type="text" autocomplete="off" placeholder="">
+                    <div class="placeholder">用户名</div>
+                    <p class="tip">请输入用户名</p>
+                </div>
+                
+                <div class="form-item">
+                    <input id="password" name="password1" type="password" autocomplete="off" placeholder="">
+                    <div class="placeholder">密码</div>
+                    <p class="tip">请输入密码</p>
+                    <span id="togglePassword" class="toggle-password">&#9632;</span>
+                </div>
+
+                <div class="form-item">
+                    <input id="password2" type="password" name="password2" autocomplete="off" placeholder="">
+                    <div class="placeholder">确认密码</div>
+                    <p class="tip">请确认密码</p>
+                    <span id="togglePassword2" class="toggle-password">&#9632;</span>
+                </div>
+                
+                <button id="submit" class="login-btn">注册</button>
+            </form>
+            
+            <div class="reg-bar">
+                <a class="reg" href="#" id="zhucebutton">用户名只能包含字母、数字</a>
+                <a class="reg" href="#" id="zhucebutton">密码至少八位数且一定要包含数字和字母</a>
+            </div> 
+
+            {% if error_messages %}
+            <div id="error-message" class="error-message">
+                <ul>
+                    {% for message in error_messages %}
+                    <li>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <script>
+                setTimeout(function() {
+                    document.getElementById('error-message').style.display = 'none';
+                }, 2000);
+            </script>
+            {% endif %}
+        </div> 
+    </div>
+    <script src="{% static 'js/zhuce.js'%}"></script>
+</body>
+</html>

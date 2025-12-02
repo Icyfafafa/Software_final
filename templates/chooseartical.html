@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>流畅悦读</title>
+    <link rel="stylesheet" href="{% static 'css/chooseartical.css'%}">
+    <link rel="stylesheet" href="{% static 'css/background.css'%}">
+</head>
+<body>
+    <div>
+        <div>
+            <button class="user">用户</button>
+            <p class="selecttxt">请点击训练的篇章</p>
+        </div>
+        
+        <div class="sidebar">
+            <button class="sidebar-button" id="begintrain">目录一</button>
+            <button class="sidebar-button" id="begintrain">目录二</button>
+            <button class="sidebar-button" id="begintrain">目录三</button>
+            <button class="sidebar-button" id="begintrain">目录四</button>
+            <button class="sidebar-button" id="begintrain">目录五</button>
+            <button class="sidebar-button" id="begintrain">目录六</button>
+            <button class="sidebar-button" id="begintrain">目录七</button>
+            <button class="sidebar-button" id="begintrain">目录八</button>
+            <button class="sidebar-button" id="begintrain">目录九</button>
+            <button class="sidebar-button" id="begintrain">目录十</button>
+            <button class="sidebar-button" id="begintrain">目录十一</button>
+        </div>
+        <script src="{% static 'js/chooseartical.js'%}"></script>
+
+        <div>
+            <img src="{% static 'img/reading.png'%}" alt="读书" class="reading">
+            <img src="{% static 'img/encourage.png'%}" alt="good" class="encourage">
+        </div>
+        
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>流畅悦读</title>
+    <link rel="shortcut icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+    <link rel="stylesheet" href="{% static 'css/into.css'%}">
+    <link rel="stylesheet" href="{% static 'css/background.css'%}">
+</head>
+<body>
+    <!-- <button class="user">用户</button> -->
+    <div>
+        <button class="bigback"></button>
+        <button class="smallback"></button>
+        <p class="big">流畅悦读</p>
+    </div>
+    
+    <button class="small" id="begintrain">开始训练</button>
+    <button class="teacher" id="toteacher">教师</button>
+    <script>var  login_html = "{% url 'login' %}"</script>
+    <script>var  teacher_html = "{% url 'teacher' %}"</script>
+    <script src="{% static 'js/intonxt.js'%}"></script>
+    
+    <div>
+        <img src="{% static 'img/balloon.png'%}" alt="气球" class="balloon">
+        <img src="{% static 'img/pointer.png'%}" alt="箭头" class="pointer" id = "pointeraction">
+        <img src="{% static 'img/girl.png'%}" alt="小女孩" class="girl">
+        <img src="{% static 'img/nice.png'%}" alt="好" class="nice">
+    </div>
+    
+</body>
+</html>
