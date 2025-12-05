@@ -406,7 +406,7 @@ body{
 .error-message {
     color: red;
     background-color: #f8d7da;
-    border: 1px solid #f5c6cb;
+    border: 1.5px solid #f5c6cb;
     padding: 0.625rem; 
     margin-top: 0.625rem; 
     border-radius: 0.3125rem; 
